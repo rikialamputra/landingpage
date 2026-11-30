@@ -1,0 +1,20 @@
+services:
+  alamhost-backend:
+    build: .
+    container_name: alamhost-provisioning-backend
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "127.0.0.1:8001:8001"
+    volumes:
+      - backend_data:/data
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp
+volumes:
+  backend_data:
