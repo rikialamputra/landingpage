@@ -2,7 +2,7 @@ const $ = id => document.getElementById(id);
 function toast(message){const el=$("toast");el.textContent=message;el.classList.add("show");clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>el.classList.remove("show"),2600);}
 const renewForm=$("renewForm");
 const renewValue=id=>$(id).value.trim();
-const validPort=value=>/^\\d+$/.test(value)&&Number(value)>=1&&Number(value)<=65535;
+const validPort=value=>/^\d+$/.test(value)&&Number(value)>=1&&Number(value)<=65535;
 renewForm.addEventListener("submit",event=>{
   event.preventDefault();
   const username=renewValue("renewUsername");
@@ -12,7 +12,7 @@ renewForm.addEventListener("submit",event=>{
   const extra=renewValue("renewExtraPort");
   if(!/^[a-zA-Z0-9_-]{3,32}$/.test(username))return toast("Username harus 3–32 karakter: huruf, angka, _ atau -.");
   const octets=remoteIp.split(".");
-  if(octets.length!==4||octets.some(part=>!/^\\d{1,3}$/.test(part)||Number(part)>255))return toast("Remote IP tidak valid.");
+  if(octets.length!==4||octets.some(part=>!/^\d{1,3}$/.test(part)||Number(part)>255))return toast("Remote IP tidak valid.");
   if(![api,winbox].every(validPort)||(extra&&!validPort(extra)))return toast("Semua port harus bernilai 1–65535.");
   const ports=[Number(api),Number(winbox),...(extra?[Number(extra)]:[])];
   if(new Set(ports).size!==ports.length)return toast("Port API, Winbox, dan tambahan tidak boleh sama.");
@@ -21,7 +21,7 @@ renewForm.addEventListener("submit",event=>{
     `/ip firewall nat add chain=dstnat dst-address=103.112.162.253 protocol=tcp dst-port=${winbox} action=dst-nat to-addresses=${remoteIp} to-ports=8291 comment="${username}| Winbox"`
   ];
   if(extra)lines.push(`/ip firewall nat add chain=dstnat dst-address=103.112.162.253 protocol=tcp dst-port=${extra} action=dst-nat to-addresses=${remoteIp} to-ports=${extra} comment="${username}| Additional port"`);
-  $("renewCode").textContent=lines.join("\\n");
+  $("renewCode").textContent=lines.join("\n");
   $("renewOutput").classList.remove("hidden");
   $("renewOutput").scrollIntoView({behavior:"smooth",block:"nearest"});
   toast("Konfigurasi NAT berhasil dibuat.");
