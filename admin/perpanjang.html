@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#0b1110">
+  <title>Perpanjang Client · AlamHost</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./admin.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/alamhost-logo.svg" alt="AlamHost"><span>ALAM<span class="accent">HOST</span><small>CONTROL CENTER</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <a class="nav-item" href="./index.html"><span>▦</span> Mikhmon Provisioning</a>
+      <a class="nav-item active" href="./perpanjang.html"><span>↻</span> Perpanjang Client</a>
+      <a class="nav-item muted" href="#activity"><span>◷</span> Deployment Activity <em>soon</em></a>
+      <div class="sidebar-bottom"><span class="status-dot"></span> UI Prototype <small>Backend belum terhubung</small></div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow">ALAMHOST / INTERNAL TOOLS</div><h1>Perpanjang Client</h1></div>
+        <div class="top-actions"><button type="button" class="theme-btn" id="themeToggle" aria-label="Ganti tema"><span id="themeIcon">☀</span><span id="themeLabel">Light mode</span></button><span class="env-chip"><i></i> DEVELOPMENT</span><a class="back-link" href="../index.html">↗ Landing page</a></div>
+      </header>
+      <section class="renew-section dedicated-renew">
+        <div class="renew-heading"><div><div class="eyebrow">CLIENT NETWORK ACCESS</div><h2>Perpanjang Client<span>.</span></h2><p>Generate konfigurasi port forwarding MikroTik untuk client yang sudah ada.</p></div></div>
+        <div class="renew-card">
+          <form id="renewForm">
+            <div class="renew-fields">
+              <label class="field"><span>Username *</span><input id="renewUsername" required maxlength="32" pattern="[a-zA-Z0-9_-]{3,32}" placeholder="contoh: client01" autocomplete="off"></label>
+              <label class="field"><span>Remote IP *</span><input id="renewRemoteIp" required inputmode="decimal" placeholder="10.5.0.10"></label>
+              <label class="field"><span>Port API (public) *</span><input id="renewApiPort" required type="number" min="1" max="65535" placeholder="63208"></label>
+              <label class="field"><span>Port Winbox (public) *</span><input id="renewWinboxPort" required type="number" min="1" max="65535" placeholder="63209"></label>
+              <label class="field"><span>Port tambahan (opsional)</span><input id="renewExtraPort" type="number" min="1" max="65535" placeholder="Kosongkan jika tidak ada"></label>
+            </div>
+            <div class="renew-hint">Port API diarahkan ke TCP 8728 dan Winbox ke TCP 8291 pada Remote IP. Port tambahan diarahkan ke nomor port yang sama.</div>
+            <div class="renew-actions"><button type="submit" class="btn btn-primary">Generate NAT <span>→</span></button><button type="reset" class="btn btn-ghost">Reset</button></div>
+          </form>
+        </div>
+        <div class="renew-output hidden" id="renewOutput">
+          <div class="output-toolbar"><span>MikroTik NAT · RouterOS</span><button type="button" class="copy-btn" id="renewCopy">Copy config</button></div>
+          <pre id="renewCode"></pre>
+        </div>
+      </section>
+      <footer id="activity"><span>ALAMHOST CONTROL CENTER</span><span>Internal tooling · Build preview</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="./perpanjang.js"></script>
+</body>
+</html>
