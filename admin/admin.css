@@ -30,3 +30,11 @@ body[data-theme="light"] .back-link{color:#5c7061}
 body[data-theme="light"] .intro p{color:#63766a}
 body[data-theme="light"] footer{color:#718477}
 @media(max-width:720px){.forward-row{grid-template-columns:1fr 1fr;}.remove-forward{grid-column:2;justify-self:end;width:38px}.theme-btn{padding:7px 8px}.theme-btn span:last-child{display:none}}
+
+/* Perpanjang Client */
+.renew-section{margin-top:23px;padding:22px;background:rgba(17,26,23,.92);border:1px solid var(--line);border-radius:12px;scroll-margin-top:20px}
+.renew-heading h2{font-size:22px;margin:7px 0}.renew-heading h2 span{color:var(--green)}.renew-heading p{color:var(--muted);font-size:11px;margin:0 0 18px}
+.renew-card{max-width:900px}.renew-fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}.renew-hint{margin-top:14px;padding:11px 13px;background:#101a16;border:1px solid var(--line);border-radius:7px;color:#91a398;font-size:10px;line-height:1.6}
+.renew-actions{display:flex;gap:9px;margin-top:18px}.renew-output{margin-top:16px;background:#09100d;border:1px solid #26372d;border-radius:8px;overflow:hidden}.renew-output pre{min-height:90px}
+body[data-theme="light"] .renew-section{background:#fff;border-color:#d9e2d9}body[data-theme="light"] .renew-hint{background:#f1f6f1;border-color:#d9e2d9;color:#65796a}body[data-theme="light"] .renew-output{background:#f7faf7;border-color:#d6e0d6}
+@media(max-width:720px){.renew-section{padding:16px}.renew-fields{grid-template-columns:1fr}.renew-actions .btn{flex:1}}
