@@ -16,8 +16,8 @@
     <aside class="sidebar">
       <a class="brand" href="../index.html"><img class="brand-mark" src="../assets/alamhost-logo.svg" alt="AlamHost"><span>ALAM<span class="accent">HOST</span><small>CONTROL CENTER</small></span></a>
       <div class="side-label">WORKSPACE</div>
-      <a class="nav-item active" href="#provision"><span>▦</span> Mikhmon Provisioning</a>
-      <a class="nav-item" href="#renew"><span>↻</span> Perpanjang Client</a>
+      <a class="nav-item active" href="./index.html"><span>▦</span> Mikhmon Provisioning</a>
+      <a class="nav-item" href="./perpanjang.html"><span>↻</span> Perpanjang Client</a>
       <a class="nav-item muted" href="#activity"><span>◷</span> Deployment Activity <em>soon</em></a>
       <div class="sidebar-bottom"><span class="status-dot"></span> UI Prototype <small>Backend belum terhubung</small></div>
     </aside>
@@ -88,27 +88,6 @@
           </div>
           <div class="safe-note"><span>⌁</span><div><b>Credential safety</b><small>SSH private key dan kredensial RouterOS tidak disimpan di halaman web. Nantinya dikelola oleh backend Apache.</small></div></div>
         </aside>
-      </section>
-
-      <section class="renew-section" id="renew">
-        <div class="renew-heading"><div><div class="eyebrow">CLIENT NETWORK ACCESS</div><h2>Perpanjang Client<span>.</span></h2><p>Generate konfigurasi port forwarding MikroTik untuk client yang sudah ada.</p></div></div>
-        <div class="renew-card">
-          <form id="renewForm">
-            <div class="renew-fields">
-              <label class="field"><span>Username *</span><input id="renewUsername" required maxlength="32" pattern="[a-zA-Z0-9_-]{3,32}" placeholder="contoh: client01" autocomplete="off"></label>
-              <label class="field"><span>Remote IP *</span><input id="renewRemoteIp" required inputmode="decimal" placeholder="10.5.0.10"></label>
-              <label class="field"><span>Port API (public) *</span><input id="renewApiPort" required type="number" min="1" max="65535" placeholder="63208"></label>
-              <label class="field"><span>Port Winbox (public) *</span><input id="renewWinboxPort" required type="number" min="1" max="65535" placeholder="63209"></label>
-              <label class="field"><span>Port tambahan (opsional)</span><input id="renewExtraPort" type="number" min="1" max="65535" placeholder="Kosongkan jika tidak ada"></label>
-            </div>
-            <div class="renew-hint">Port API diarahkan ke TCP 8728 dan Winbox ke TCP 8291 pada Remote IP. Port tambahan diarahkan ke nomor port yang sama.</div>
-            <div class="renew-actions"><button type="submit" class="btn btn-primary">Generate NAT <span>→</span></button><button type="reset" class="btn btn-ghost">Reset</button></div>
-          </form>
-        </div>
-        <div class="renew-output hidden" id="renewOutput">
-          <div class="output-toolbar"><span>MikroTik NAT · RouterOS</span><button type="button" class="copy-btn" id="renewCopy">Copy config</button></div>
-          <pre id="renewCode"></pre>
-        </div>
       </section>
 
       <section class="outputs" id="outputs">
