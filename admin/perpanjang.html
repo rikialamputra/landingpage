@@ -35,9 +35,10 @@
               <label class="field"><span>Remote IP *</span><input id="renewRemoteIp" required inputmode="decimal" placeholder="10.5.0.10"></label>
               <label class="field"><span>Port API (public) *</span><input id="renewApiPort" required type="number" min="1" max="65535" placeholder="63208"></label>
               <label class="field"><span>Port Winbox (public) *</span><input id="renewWinboxPort" required type="number" min="1" max="65535" placeholder="63209"></label>
-              <label class="field"><span>Port tambahan (opsional)</span><input id="renewExtraPort" type="number" min="1" max="65535" placeholder="Kosongkan jika tidak ada"></label>
+              <label class="field"><span>Port tambahan (public) (opsional)</span><input id="renewExtraPort" type="number" min="1" max="65535" placeholder="contoh: 63210"></label>
+              <label class="field"><span>Port tujuan (opsional)</span><input id="renewExtraTargetPort" type="number" min="1" max="65535" placeholder="contoh: 8080"></label>
             </div>
-            <div class="renew-hint">Port API diarahkan ke TCP 8728 dan Winbox ke TCP 8291 pada Remote IP. Port tambahan diarahkan ke nomor port yang sama.</div>
+            <div class="renew-hint">Port API diarahkan ke TCP 8728 dan Winbox ke TCP 8291 pada Remote IP. Port tambahan (public) diteruskan ke Port tujuan pada Remote IP.</div>
             <div class="renew-actions"><button type="submit" class="btn btn-primary">Generate NAT <span>→</span></button><button type="reset" class="btn btn-ghost">Reset</button></div>
           </form>
         </div>
